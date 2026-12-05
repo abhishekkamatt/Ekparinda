@@ -31,6 +31,14 @@ a{color:inherit;text-decoration:none}
 .hero .w{opacity:.14;display:inline-block}
 .hero .w.hi{color:var(--accent)}
 
+/* SWIPE DOWN cue (hero, bottom right) */
+.swipe{position:absolute;right:max(22px,3vw);bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}
+.swipe span{writing-mode:vertical-rl;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.swipe i{display:block;position:relative;width:2px;height:70px;overflow:hidden;background:var(--line)}
+.swipe i::after{content:"";position:absolute;inset:0;background:var(--accent);animation:swipe 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes swipe{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){.swipe i::after{animation:none;transform:translateY(-45%)}}
+
 /* CONTENT GARAGE */
 .garage{padding:14vh 6vw 12vh;max-width:1400px;margin:0 auto}
 .garage .head{text-align:center;margin-bottom:56px}
@@ -104,6 +112,7 @@ footer{flex-wrap:wrap;gap:8px}
 
 <section class="hero" id="top">
   <h1 id="heroText"></h1>
+  <div class="swipe" aria-hidden="true"><span>Swipe down</span><i></i></div>
 </section>
 
 <section class="garage" id="work">
